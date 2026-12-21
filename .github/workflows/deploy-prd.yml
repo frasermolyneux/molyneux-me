@@ -54,6 +54,7 @@ jobs:
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
   build-and-test:
+    name: build-site
     permissions:
       contents: read
     needs:
