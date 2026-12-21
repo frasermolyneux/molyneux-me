@@ -16,6 +16,6 @@ Molyneux.me is a Jekyll 4.3 static site deployed to Azure Static Web Apps, with 
 - Site changes: `bundle exec jekyll build` from `src/`.
 - Terraform formatting: `terraform -chdir=terraform fmt -check -recursive`.
 - Use state-backed Terraform plans only for infrastructure changes with the required environment access.
-- Follow the [PR event matrix](../docs/development-workflows.md#pr-verify-event-matrix). Only PR Verify source events report `build-and-test`; label runs in PR Controls are not source validation. `run-prd-plan` plans Production only after that source result is verified for the current merge. `deploy-dev` requests a real deployment. Dev teardown is scheduled daily at 23:40 UTC.
+- Follow the [PR event matrix](../docs/development-workflows.md#pr-verify-event-matrix). Only PR Verify source events report `build-and-test`; label runs in PR Controls are not source validation. `run-prd-plan` plans Production only after that source result is verified for the current merge in the same PR Controls attempt and the live PR is rechecked in the Production slot; retry by re-running all PR Controls jobs or re-adding the label. `deploy-dev` requests a real deployment. Dev teardown is scheduled daily at 23:40 UTC.
 
 See [`../docs/development-workflows.md`](../docs/development-workflows.md) for deployment workflow behavior and [`../AGENTS.md`](../AGENTS.md) for the portable execution brief.
