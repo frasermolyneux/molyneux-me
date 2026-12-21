@@ -7,11 +7,12 @@
 [![Deploy Prd](https://github.com/frasermolyneux/molyneux-me/actions/workflows/deploy-prd.yml/badge.svg)](https://github.com/frasermolyneux/molyneux-me/actions/workflows/deploy-prd.yml)
 [![Destroy Development](https://github.com/frasermolyneux/molyneux-me/actions/workflows/destroy-development.yml/badge.svg)](https://github.com/frasermolyneux/molyneux-me/actions/workflows/destroy-development.yml)
 [![Destroy Environment](https://github.com/frasermolyneux/molyneux-me/actions/workflows/destroy-environment.yml/badge.svg)](https://github.com/frasermolyneux/molyneux-me/actions/workflows/destroy-environment.yml)
+[![PR Controls](https://github.com/frasermolyneux/molyneux-me/actions/workflows/pr-controls.yml/badge.svg)](https://github.com/frasermolyneux/molyneux-me/actions/workflows/pr-controls.yml)
 [![PR Verify](https://github.com/frasermolyneux/molyneux-me/actions/workflows/pr-verify.yml/badge.svg)](https://github.com/frasermolyneux/molyneux-me/actions/workflows/pr-verify.yml)
 
 ## Documentation
 
-* [Development Workflows](docs/development-workflows.md) - Branch strategy, CI/CD triggers, and development flows
+* [Development Workflows](docs/development-workflows.md) - Branch strategy, [PR validation and label controls](docs/development-workflows.md#pr-verify-event-matrix), deployment triggers and scheduled Dev teardown
 
 ## Overview
 

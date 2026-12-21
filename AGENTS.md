@@ -4,6 +4,8 @@ Personal Jekyll static site for molyneux.me, deployed to Azure Static Web Apps. 
 
 This file is the brief for the **GitHub Copilot coding agent** (and any other agent that follows the [agents.md](https://agents.md) convention). `.github/copilot-instructions.md` has the same repo orientation for humans in an editor.
 
+Follow the shared [delivery workflow](https://github.com/frasermolyneux/.github/blob/main/docs/delivery-workflow.md).
+
 ---
 
 ## Scope
@@ -42,5 +44,8 @@ terraform -chdir=terraform plan -var-file=tfvars/dev.tfvars
 - Modify `.github/workflows/` or `.github/dependabot.yml` unless that is the explicit task.
 - Change the Azure resource naming convention (`stapp-{workload}-{environment}-{location}`, `sa{random_id}`) or tags.
 
+## Workflow controls
+
+Follow the [PR event matrix](docs/development-workflows.md#pr-verify-event-matrix). Only a real source `build-and-test` from PR Verify counts as validation. Labels run through PR Controls: `run-prd-plan` plans Production only after verifying that source result for the current merge; do not push an empty commit to request a plan. `deploy-dev` is a deployment request, not a validation shortcut. Development is scheduled for teardown daily at 23:40 UTC and can be absent.
 
 CI-only main pushes are excluded by deployment push-path filters before workflow concurrency; they do not enqueue or displace cloud/backend deployments. Automatic deployment requires a change to the workload inputs already declared by the deployment filters; scheduled maintenance and explicit workflow dispatch retain their existing behavior. A deployment-workflow-only change requires explicit dispatch to exercise cloud operations.

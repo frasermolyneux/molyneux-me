@@ -26,6 +26,7 @@ jobs:
             terraform:terraform/**
 
   build-and-test:
+    name: branch-build
     needs: detect-changes
     if: needs.detect-changes.outputs.src == 'true'
     permissions:
